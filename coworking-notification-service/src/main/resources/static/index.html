@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Coworking — уведомления</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+        h1 { font-size: 20px; }
+        #status { padding: 6px 10px; border-radius: 6px; display: inline-block; background: #eee; }
+        #status.on { background: #d8f5d8; }
+        .item { border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+        .item .t { font-weight: 600; }
+        .item .d { color: #444; }
+        .item .m { color: #888; font-size: 12px; margin-top: 4px; }
+        .success { border-left: 4px solid #3aa657; }
+        .warning { border-left: 4px solid #d6a100; }
+        .info { border-left: 4px solid #2f7fd1; }
+    </style>
+</head>
+<body>
+    <h1>Уведомления коворкинга</h1>
+    <p>Статус: <span id="status">отключено</span></p>
+    <div id="list"></div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const listEl = document.getElementById('list');
+        const ws = new WebSocket('ws://' + location.host + '/ws/notifications');
+
+        ws.onopen = () => { statusEl.textContent = 'подключено'; statusEl.className = 'on'; };
+        ws.onclose = () => { statusEl.textContent = 'отключено'; statusEl.className = ''; };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.type !== 'NOTIFICATION') return;
+            const div = document.createElement('div');
+            div.className = 'item ' + (data.level || 'info');
+            div.innerHTML =
+                '<div class="t"></div><div class="d"></div><div class="m"></div>';
+            div.querySelector('.t').textContent = data.title;
+            div.querySelector('.d').textContent = data.description;
+            div.querySelector('.m').textContent = data.eventType + ' · ' + data.source;
+            listEl.prepend(div);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+option java_package = "edu.rutmiit.demo.coworking.grpc";
+option java_multiple_files = true;
+
+package coworkinganalytics;
+
+service WorkspaceAnalytics {
+    rpc AnalyzeBooking (AnalyzeBookingRequest) returns (BookingAnalysisResponse);
+}
+
+message AnalyzeBookingRequest {
+    int64  booking_id       = 1;
+    int64  workspace_id     = 2;
+    string workspace_name   = 3;
+    double total_price      = 4;
+    int64  duration_minutes = 5;
+    string user_name        = 6;
+}
+
+message BookingAnalysisResponse {
+    int64  booking_id           = 1;
+    double dynamic_price        = 2;
+    string demand_level         = 3;
+    double recommendation_score = 4;
+    string price_category       = 5;
+}

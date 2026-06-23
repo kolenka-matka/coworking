@@ -1,0 +1,121 @@
+scalar DateTime
+scalar Date
+
+enum WorkspaceType {
+    DESK
+    MEETING_ROOM
+    PRIVATE_OFFICE
+    EVENT_HALL
+}
+
+enum WorkspaceStatus {
+    AVAILABLE
+    OCCUPIED
+    MAINTENANCE
+}
+
+type Workspace {
+    id: ID!
+    name: String!
+    type: WorkspaceType!
+    location: String!
+    capacity: Int!
+    pricePerHour: Float!
+    status: WorkspaceStatus!
+    lastBookedAt: DateTime
+    createdAt: DateTime
+    bookings(page: Int = 0, size: Int = 20): BookingConnection!
+}
+
+type Booking {
+    id: ID!
+    workspaceId: ID!
+    workspaceName: String
+    userName: String!
+    startTime: DateTime!
+    endTime: DateTime!
+    totalPrice: Float
+    createdAt: DateTime
+    workspace: Workspace!
+}
+
+type WorkspaceConnection {
+    content: [Workspace!]!
+    pageInfo: PageInfo!
+    totalElements: Int!
+}
+
+type BookingConnection {
+    content: [Booking!]!
+    pageInfo: PageInfo!
+    totalElements: Int!
+}
+
+type PageInfo {
+    pageNumber: Int!
+    pageSize: Int!
+    totalPages: Int!
+    last: Boolean!
+}
+
+input WorkspaceFilter {
+    type: String
+    status: String
+}
+
+input BookingFilter {
+    workspaceId: ID
+    workspaceType: String
+    from: DateTime
+    to: DateTime
+}
+
+input CreateWorkspaceInput {
+    name: String!
+    type: WorkspaceType!
+    location: String!
+    capacity: Int!
+    pricePerHour: Float!
+}
+
+input UpdateWorkspaceInput {
+    name: String!
+    type: WorkspaceType!
+    location: String!
+    capacity: Int!
+    pricePerHour: Float!
+    status: WorkspaceStatus!
+}
+
+input PatchWorkspaceInput {
+    name: String
+    type: WorkspaceType
+    location: String
+    capacity: Int
+    pricePerHour: Float
+    status: WorkspaceStatus
+}
+
+input CreateBookingInput {
+    workspaceId: ID!
+    userName: String!
+    startTime: DateTime!
+    endTime: DateTime!
+}
+
+type Query {
+    workspace(id: ID!): Workspace
+    workspaces(filter: WorkspaceFilter, page: Int = 0, size: Int = 20): WorkspaceConnection!
+    booking(id: ID!): Booking
+    bookings(filter: BookingFilter, page: Int = 0, size: Int = 20): BookingConnection!
+}
+
+type Mutation {
+    createWorkspace(input: CreateWorkspaceInput!): Workspace!
+    updateWorkspace(id: ID!, input: UpdateWorkspaceInput!): Workspace!
+    patchWorkspace(id: ID!, input: PatchWorkspaceInput!): Workspace!
+    deleteWorkspace(id: ID!): Boolean!
+
+    createBooking(input: CreateBookingInput!): Booking!
+    cancelBooking(id: ID!): Boolean!
+}
