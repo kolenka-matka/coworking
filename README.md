@@ -7,14 +7,14 @@
 
 ## Модули
 
-- **coworking-api-contract** — контракт REST/GraphQL: DTO, интерфейсы эндпоинтов, GraphQL-схема.
-- **coworking-events-contract** — контракт доменных событий и ключи маршрутизации для RabbitMQ.
-- **coworking-grpc-contract** — контракт gRPC (.proto) сервиса аналитики бронирований.
-- **coworking-rest** — основной сервис: REST + GraphQL, in-memory хранилище, публикация событий в шину.
-- **coworking-audit-service** — слушает все события из шины и ведёт журнал (с проверкой eventId на дубликаты).
-- **coworking-grpc-server** — gRPC-сервер: вычисляет аналитику брони (динамическая цена, спрос, категория).
-- **coworking-grpc-client** — слушает booking.created, синхронно вызывает gRPC-сервер, публикует booking.enriched.
-- **coworking-notification-service** — слушает события и рассылает их клиентам по WebSocket.
+- **coworking-api-contract** - контракт REST/GraphQL: DTO, интерфейсы эндпоинтов, GraphQL-схема.
+- **coworking-events-contract** - контракт доменных событий и ключи маршрутизации для RabbitMQ.
+- **coworking-grpc-contract** - контракт gRPC (.proto) сервиса аналитики бронирований.
+- **coworking-rest** - основной сервис: REST + GraphQL, in-memory хранилище, публикация событий в шину.
+- **coworking-audit-service** - слушает все события из шины и ведёт журнал (с проверкой eventId на дубликаты).
+- **coworking-grpc-server** - gRPC-сервер: вычисляет аналитику брони (динамическая цена, спрос, категория).
+- **coworking-grpc-client** - слушает booking.created, синхронно вызывает gRPC-сервер, публикует booking.enriched.
+- **coworking-notification-service** - слушает события и рассылает их клиентам по WebSocket.
 
 ## Запуск
 
@@ -51,5 +51,5 @@
 
 ## Порты
 
-8080 — coworking-rest, 8081 — audit, 8082 — grpc-client, 8083 — grpc-server (gRPC на 9090),
-8084 — notification-service, 5672/15672 — RabbitMQ.
+8080 - coworking-rest, 8081 - audit, 8082 - grpc-client, 8083 - grpc-server (gRPC на 9090),
+8084 - notification-service, 5672/15672 - RabbitMQ.
